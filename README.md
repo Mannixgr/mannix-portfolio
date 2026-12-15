@@ -61,7 +61,7 @@ Getting this working took four separate fixes: a wrong deploy path, empty secret
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Home: hero with proof numbers, about, and a grid of all five projects |
+| `index.html` | Home: intro with headshot and proof numbers, then a horizontal roadmap (City of Brampton → Laurier → AGCO → Intact → next) |
 | `projects.html` | Full project write-ups (Built / In progress / Next) with diagrams |
 | `experience.html` | Experience, skills and education |
 | `about.html` | Laid-back About page: hobbies, a fun fact, quick facts and the photo |
@@ -72,7 +72,7 @@ Getting this working took four separate fixes: a wrong deploy path, empty secret
 | `cloudguard.svg` | Diagram 3: CloudGuard design (scan, detection rules, agent, human approval); mostly planned |
 | `uniwallet-dashboard.jpg`, `portfolio-deploy.jpg` | Screenshots on the UniWallet and Portfolio cards |
 | `headshot.jpg` | Headshot in the home hero (480×600, metadata stripped) |
-| `about-fuji.jpg`, `about-snowboarding.jpg`, `about-japan.jpg` | Personal photos on the About page (metadata and GPS stripped) |
+| `about-*.jpg` | Personal photos on the About page: Fuji (main), snowboarding, golf swing, friends, golf, Japan, golf sunset (metadata and GPS stripped) |
 | `Mannix-Graham-Resume.pdf` | Resume (exported from the Google Doc; re-export after editing it) |
 | `fonts/` | Self-hosted web fonts (OFL licensed, see `fonts/README.md`) |
 | `og-image.png`, `og-projects.png`, `og-experience.png` | Social preview images, one per page (1200×630; their headlines match each page's) |
