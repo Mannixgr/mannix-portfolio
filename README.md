@@ -5,7 +5,7 @@ Source for my personal portfolio site, plus the pipeline that deploys it to my h
 **Live:** https://portfolio-site.tail8c489d.ts.net/
 **Backup (GitHub Pages):** https://mannixgr.github.io/mannix-portfolio/
 
-The site is three pages (home, projects, experience) written in plain HTML, CSS and JavaScript, with no framework or build step. They share one stylesheet and one script, which adds the interactive parts:
+The site is four pages (home, projects, experience, about) written in plain HTML, CSS and JavaScript, with no framework or build step. They share one stylesheet and one script, which adds the interactive parts:
 
 - three architecture diagrams that draw themselves when they scroll into view
 - a lightbox (native `<dialog>`) that opens a diagram or screenshot full size
@@ -64,12 +64,15 @@ Getting this working took four separate fixes: a wrong deploy path, empty secret
 | `index.html` | Home: hero with proof numbers, about, and a grid of all five projects |
 | `projects.html` | Full project write-ups (Built / In progress / Next) with diagrams |
 | `experience.html` | Experience, skills and education |
+| `about.html` | Laid-back About page: hobbies, a fun fact, quick facts and the photo |
 | `styles.css` | Shared styles for all pages |
 | `site.js` | Shared scripts (diagram animation, diagram lightbox, deploy stamp, copy buttons) |
 | `hybridhomelab.svg` | Diagram 1: Enterprise Hybrid AWS cloud architecture (pipeline, VPC, site-to-site VPN) |
 | `homelab-network.svg` | Diagram 2: homelab network and overlay |
 | `cloudguard.svg` | Diagram 3: CloudGuard design (scan, detection rules, agent, human approval); mostly planned |
 | `uniwallet-dashboard.jpg`, `portfolio-deploy.jpg` | Screenshots on the UniWallet and Portfolio cards |
+| `headshot.jpg` | Headshot in the home hero (480×600, metadata stripped) |
+| `about-fuji.jpg`, `about-snowboarding.jpg`, `about-japan.jpg` | Personal photos on the About page (metadata and GPS stripped) |
 | `Mannix-Graham-Resume.pdf` | Resume (exported from the Google Doc; re-export after editing it) |
 | `fonts/` | Self-hosted web fonts (OFL licensed, see `fonts/README.md`) |
 | `og-image.png`, `og-projects.png`, `og-experience.png` | Social preview images, one per page (1200×630; their headlines match each page's) |
