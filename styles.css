@@ -149,7 +149,7 @@ main:focus { outline: none; }
 /* Phones: section links drop to their own scrollable row under the name */
 @media (max-width: 640px) {
   .nav { flex-wrap: wrap; row-gap: 0.5rem; }
-  .nav-sections { order: 3; width: 100%; overflow-x: auto; gap: 1.25rem; }
+  .nav-sections { order: 3; width: 100%; overflow-x: auto; gap: 0.75rem; justify-content: space-between; }
   .nav-actions { padding-left: 0; border-left: 0; }
   section[id], main, .project[id] { scroll-margin-top: 7rem; }
 }
@@ -249,7 +249,7 @@ h1 { font-size: clamp(2.3rem, 7vw, 4rem); line-height: 1.1; margin-bottom: 1rem;
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
 .facts dt { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.25rem; }
 .facts dd { margin: 0; }
-.fun-fact { margin-top: 1.5rem; max-width: 62ch; padding: 1rem 1.25rem; background: var(--card-alt); border: 1px solid var(--border); border-radius: 10px; }
+.fun-fact { margin-top: 1.5rem; max-width: 62ch; }
 .about-grid p.fun-fact { color: var(--text-main); margin-top: 1.5rem; }
 @media (min-width: 900px) { .about-grid { align-items: start; } }
 /* Photo row: each photo grows by its aspect ratio (--r), so a row shares one height
@@ -288,7 +288,7 @@ section.band { background: var(--bg-alt); }
 .entry-head h3 { font-size: 1.3rem; }
 .entry-date { font-variant-numeric: tabular-nums; font-family: var(--font-mono); color: var(--text-muted); font-size: 0.88rem; white-space: nowrap; }
 .entry-sub { color: var(--text-muted); margin: 0.25rem 0 1rem; }
-.entry-role { color: var(--accent); font-weight: 600; margin: 0.25rem 0 1rem; }
+.entry-role { color: var(--text-main); font-weight: 600; margin: 0.25rem 0 1rem; }
 .bullets li strong { color: var(--text-main); font-weight: 600; }
 .entry .tech { margin-top: 1rem; }
 
@@ -307,7 +307,7 @@ section.band { background: var(--bg-alt); }
   font-size: 1.05rem;
   margin-bottom: 1rem;
 }
-.highlight strong { color: var(--accent); }
+.highlight strong { color: var(--text-main); }
 
 .bullets { list-style: none; }
 .bullets li {
@@ -368,7 +368,7 @@ section.band { background: var(--bg-alt); }
 /* Wide screens: two cards a row; featured ones take the full row */
 @media (min-width: 760px) {
   .project-grid { grid-template-columns: 1fr 1fr; }
-  .project.featured { grid-column: 1 / -1; }
+  .project.featured, .project.split { grid-column: 1 / -1; }
 }
 @media (min-width: 1000px) {
   /* Projects page: description left, status right, diagram full width below */
@@ -377,6 +377,10 @@ section.band { background: var(--bg-alt); }
   .project.featured > .diagram { justify-self: stretch; }
   .project.featured > .project-body { grid-column: 1; }
   .project.featured > .status-list { grid-column: 2; }
+  /* Text left, screenshot right */
+  .project.split { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; align-content: start; }
+  .project.split > * { grid-column: 1; }
+  .project.split > .diagram { grid-column: 2; grid-row: 1 / span 6; margin: 0; align-self: start; }
 }
 .project h2, .project h3 { font-size: clamp(1.3rem, 3vw, 1.5rem); margin-bottom: 0.5rem; }
 .project p { color: var(--text-muted); margin-bottom: 0.75rem; }
