@@ -553,6 +553,37 @@ footer {
 
 .nowrap { white-space: nowrap; }
 
+/* Badge intro (home, first open): ID badge taps the reader at 0.8s, doors open at 1.35s, gone by 1.9s.
+   It ends hidden without any script, so a failed site.js can't block the page. */
+.intro-screen { display: none; position: fixed; inset: 0; z-index: 100; overflow: hidden; cursor: pointer; }
+.intro .intro-screen { display: block; animation: intro-end 0s 1.9s forwards; }
+.intro-door { position: absolute; top: 0; bottom: 0; left: 0; width: 50%; background: var(--bg-alt); border-right: 1px solid var(--border); animation: intro-door 0.55s 1.35s cubic-bezier(0.6, 0, 0.2, 1) forwards; --to: -101%; }
+.intro-door + .intro-door { left: 50%; border-right: 0; border-left: 1px solid var(--border); --to: 101%; }
+.intro-scene { position: absolute; inset: 0; margin: auto; width: min(24rem, 90vw); height: min(27rem, 101vw); overflow: visible; animation: intro-fade 0.2s 1.3s reverse both; }
+.intro-reader { fill: var(--bg); stroke: var(--border); stroke-width: 2; }
+.intro-light { fill: #F0645A; animation: intro-accept-fill 0.1s 0.85s forwards; }
+.intro-waves { fill: none; stroke: var(--text-muted); stroke-width: 5; stroke-linecap: round; animation: intro-accept-stroke 0.1s 0.85s forwards; }
+.intro-fob { animation: intro-tap 0.95s 0.1s both; }
+.intro-badge { fill: var(--text-main); }
+.intro-badge-rule, .intro-badge-frame { fill: none; stroke: var(--bg); }
+.intro-scene text { font-family: var(--font-head); font-weight: 600; fill: var(--bg); }
+.intro-badge-mark { font-size: 19px; }
+.intro-badge-role { font-size: 9px; }
+.intro-badge-name { font-size: 12px; text-anchor: middle; }
+.intro-scene .intro-welcome { font-size: 26px; text-anchor: middle; fill: var(--text-main); stroke: var(--bg-alt); stroke-width: 12; paint-order: stroke; /* hides the door seam behind the word */ animation: intro-fade 0.2s 0.9s both; }
+@keyframes intro-tap {
+  0% { transform: translate(180px, 150px); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+  25% { opacity: 1; }
+  60% { transform: translate(14px, 14px); animation-timing-function: ease-in; }
+  74%, 84% { transform: none; }
+  100% { transform: translate(12px, 12px); }
+}
+@keyframes intro-accept-fill { to { fill: #3DD68C; } }
+@keyframes intro-accept-stroke { to { stroke: #3DD68C; } }
+@keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intro-door { to { transform: translateX(var(--to)); } }
+@keyframes intro-end { to { visibility: hidden; } }
+
 /* Home roadmap: one line, a branch per stop. Labels alternate above and below
    on wide screens; on phones it turns into a vertical list down the left edge. */
 .roadmap { --line: rgba(155, 163, 167, 0.4); list-style: none; position: relative; margin: 2rem 0 0; padding: 0 0 0 1.75rem; }

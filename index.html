@@ -17,10 +17,49 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0D0E'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='30' font-weight='700' text-anchor='middle' fill='%237AA7F5'%3EMG%3C/text%3E%3C/svg%3E" />
   <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <script>document.documentElement.className = 'js';</script>
+  <link rel="preload" href="headshot.jpg" as="image" />
+  <script>
+    document.documentElement.className = 'js';
+    // Badge intro: only when the site is first opened, once per tab session. Storage can be blocked; then it's skipped.
+    try {
+      if (!sessionStorage.getItem('intro') && !location.hash &&
+          document.referrer.indexOf(location.origin + '/') !== 0 &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        sessionStorage.setItem('intro', '1');
+        document.documentElement.classList.add('intro');
+      }
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Badge intro: hidden unless the head script adds html.intro -->
+  <div class="intro-screen" aria-hidden="true">
+    <div class="intro-door"></div>
+    <div class="intro-door"></div>
+    <svg class="intro-scene" viewBox="0 0 320 370">
+      <rect class="intro-reader" x="100" y="30" width="120" height="210" rx="16" />
+      <rect class="intro-light" x="136" y="50" width="48" height="6" rx="3" />
+      <g class="intro-waves" transform="translate(9 14) scale(.92)">
+        <path d="M146 87a18 18 0 0 1 0 26" />
+        <path d="M157 76a34 34 0 0 1 0 48" />
+        <path d="M168 65a50 50 0 0 1 0 70" />
+      </g>
+      <g class="intro-fob">
+        <g transform="translate(164 130) rotate(6 57 89)">
+          <path class="intro-badge" fill-rule="evenodd" d="M9 0h96a9 9 0 0 1 9 9v160a9 9 0 0 1-9 9H9a9 9 0 0 1-9-9V9a9 9 0 0 1 9-9zM45 11a3.5 3.5 0 0 0 0 7h24a3.5 3.5 0 0 0 0-7z" />
+          <text class="intro-badge-mark" x="14" y="46">MG</text>
+          <path class="intro-badge-rule" d="M49 30v18" />
+          <text class="intro-badge-role" x="55" y="37">Cloud &amp;<tspan x="55" dy="10">DevOps</tspan></text>
+          <svg x="30" y="58" width="54" height="70" viewBox="105 55 270 350"><image href="headshot.jpg" width="480" height="600" /></svg>
+          <rect class="intro-badge-frame" x="30" y="58" width="54" height="70" />
+          <text class="intro-badge-name" x="57" y="150">Mannix Graham</text>
+        </g>
+      </g>
+      <text class="intro-welcome" x="160" y="358">Welcome</text>
+    </svg>
+  </div>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">

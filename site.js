@@ -5,6 +5,21 @@ if (location.hostname.endsWith('github.io')) {
     'Backup copy · <a href="https://portfolio-site.tail8c489d.ts.net/' + page + '">Go to the main site</a>';
 }
 
+// Badge intro: any click, key or scroll goes straight in; the styles handle the timing
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains('intro')) return;
+  var events = ['click', 'keydown', 'wheel', 'touchmove'];
+  function enter() {
+    root.classList.remove('intro');
+    events.forEach(function (name) { removeEventListener(name, enter); });
+  }
+  events.forEach(function (name) { addEventListener(name, enter, { passive: true }); });
+  document.querySelector('.intro-screen').addEventListener('animationend', function (e) {
+    if (e.target === this) enter();
+  });
+})();
+
 // Copy buttons: put the email on the clipboard and confirm for two seconds
 document.querySelectorAll('.copy-btn').forEach(function (btn) {
   btn.addEventListener('click', function () {

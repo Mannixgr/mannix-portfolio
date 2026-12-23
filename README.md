@@ -66,7 +66,7 @@ Getting this working took four separate fixes: a wrong deploy path, empty secret
 | `experience.html` | Experience, skills and education |
 | `about.html` | Laid-back About page: hobbies, a fun fact, quick facts and the photo |
 | `styles.css` | Shared styles for all pages |
-| `site.js` | Shared scripts (diagram animation, diagram lightbox, deploy stamp, copy buttons) |
+| `site.js` | Shared scripts (badge intro skip, diagram animation, diagram lightbox, deploy stamp, copy buttons) |
 | `hybridhomelab.svg` | Diagram 1: Enterprise Hybrid AWS cloud architecture (pipeline, VPC, site-to-site VPN) |
 | `homelab-network.svg` | Diagram 2: homelab network and overlay |
 | `cloudguard.svg` | Diagram 3: CloudGuard design (scan, detection rules, agent, human approval); mostly planned |
