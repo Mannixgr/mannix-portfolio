@@ -125,18 +125,18 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
   });
 })();
 
-// Diagram lightbox: a plain click opens the diagram full width on the page.
-// Cmd/Ctrl/Shift-clicks and no-JS visitors still get the link to the SVG.
+// Lightbox: a plain click opens a diagram full width on the page, or a photo at its own size with a caption.
+// Cmd/Ctrl/Shift-clicks and no-JS visitors still get the link to the file.
 (function () {
-  var links = document.querySelectorAll('.diagram a');
+  var links = document.querySelectorAll('.diagram a, .photo-grid a');
   if (!links.length || !window.HTMLDialogElement) return;
   var box = document.createElement('dialog');
   box.className = 'lightbox';
-  box.setAttribute('aria-label', 'Diagram');
-  box.innerHTML = '<img alt=""><div class="lightbox-bar"><a target="_blank" rel="noopener">Open full size <span class="ext" aria-hidden="true">\u2197</span></a><button type="button" class="btn">Close</button></div>';
+  box.innerHTML = '<img alt=""><div class="lightbox-bar"><span></span><a target="_blank" rel="noopener">Open full size <span class="ext" aria-hidden="true">\u2197</span></a><button type="button" class="btn">Close</button></div>';
   document.body.appendChild(box);
   var big = box.querySelector('img');
   var full = box.querySelector('a');
+  var caption = box.querySelector('span');
   box.querySelector('button').addEventListener('click', function () { box.close(); });
   // Clicks on the dialog itself (its padding or the backdrop), not its content, close it
   box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
@@ -151,6 +151,12 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
       big.src = a.getAttribute('href');
       big.alt = img ? img.alt : (svg && svg.getAttribute('aria-label')) || '';
       full.href = a.getAttribute('href');
+      var text = a.getAttribute('data-caption');
+      box.classList.toggle('photo', !!text);
+      box.setAttribute('aria-label', text || 'Diagram');
+      caption.textContent = text || '';
+      caption.hidden = !text;
+      full.hidden = !!text;
       box.showModal();
     });
   });

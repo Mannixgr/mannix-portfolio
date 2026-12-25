@@ -263,12 +263,19 @@ h1 { font-size: clamp(2.3rem, 7vw, 4rem); line-height: 1.1; margin-bottom: 1rem;
 .fun-fact { margin-top: 1.5rem; max-width: 62ch; }
 .about-grid p.fun-fact { color: var(--text-main); margin-top: 1.5rem; }
 @media (min-width: 900px) { .about-grid { align-items: start; } }
-/* Photo row: each photo grows by its aspect ratio (--r), so a row shares one height
-   and nothing is cropped. One row on wide screens, wraps to two or three on phones. */
-.photo-row { display: flex; flex-wrap: wrap; gap: 0.75rem; --h: 6rem; }
-@media (min-width: 760px) { .photo-row { --h: 10rem; } }
-.photo-row figure { margin: 0; flex: calc(var(--r)) 1 calc(var(--r) * var(--h)); max-width: calc(var(--r) * var(--h) * 1.5); }
-.photo-row img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); }
+/* Photo grid: a tall lead photo, then two rows of landscape + portrait. The column widths follow
+   the photos' 4:3 and 3:4 shapes, so nothing is cropped, except the lead on phones. */
+.photo-grid { display: grid; gap: 0.75rem; grid-template-columns: 16fr 9fr; }
+.photo-grid a { position: relative; display: block; min-width: 0; border-radius: 8px; overflow: hidden; }
+.photo-grid a:first-child { grid-column: 1 / -1; aspect-ratio: 1; }
+.photo-grid img { display: block; width: 100%; height: 100%; object-fit: cover; transition: filter 150ms; }
+.photo-grid a:first-child img { object-position: 50% 90%; }
+.photo-grid a:hover img { filter: brightness(1.12); }
+@media (min-width: 760px) {
+  .photo-grid { grid-template-columns: 444fr 387fr 217fr; }
+  .photo-grid a:first-child { grid-column: 1; grid-row: 1 / span 2; aspect-ratio: auto; }
+  .photo-grid a:first-child img { position: absolute; inset: 0; }
+}
 .headshot { width: 100%; max-width: 12rem; height: auto; border-radius: 12px; border: 1px solid var(--border); order: -1; }
 @media (min-width: 900px) { .headshot { max-width: 20rem; order: 0; justify-self: end; } }
 
@@ -448,8 +455,10 @@ a:hover .ext { transform: translate(2px, -2px); }
 .lightbox { width: min(96vw, 1600px); max-width: none; max-height: 94vh; padding: 0.75rem; margin: auto; background: var(--bg); color: var(--text-main); border: 1px solid var(--border); border-radius: 12px; }
 .lightbox::backdrop { background: rgba(0, 0, 0, 0.78); }
 .lightbox img { display: block; width: 100%; height: auto; max-height: calc(94vh - 5rem); object-fit: contain; border-radius: 4px; }
+.lightbox.photo { width: fit-content; max-width: 96vw; }
+.lightbox.photo img { width: auto; max-width: 100%; margin: 0 auto; }
 .lightbox-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 0.75rem; }
-.lightbox .btn { padding: 0.5rem 1rem; font: inherit; font-weight: 600; cursor: pointer; }
+.lightbox .btn { flex: none; padding: 0.5rem 1rem; font: inherit; font-weight: 600; cursor: pointer; }
 
 .diagram figcaption {
   font-family: var(--font-mono);
