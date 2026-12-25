@@ -61,12 +61,12 @@ Getting this working took four separate fixes: a wrong deploy path, empty secret
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Home: intro with headshot and proof numbers, then a horizontal roadmap (City of Brampton → Laurier → AGCO → Intact → next) |
+| `index.html` | Home: intro with headshot and proof numbers, one featured project, then a horizontal roadmap (City of Brampton → Laurier → AGCO → Intact → next) |
 | `projects.html` | Full project write-ups (Built / In progress / Next) with diagrams |
 | `experience.html` | Experience, skills and education |
 | `about.html` | Laid-back About page: hobbies, a fun fact, quick facts and the photo |
 | `styles.css` | Shared styles for all pages |
-| `site.js` | Shared scripts (badge intro skip, diagram animation, diagram lightbox, deploy stamp, copy buttons) |
+| `site.js` | Shared scripts (badge intro skip, date-based wording, diagram animation, diagram lightbox, deploy stamp, copy buttons) |
 | `hybridhomelab.svg` | Diagram 1: Enterprise Hybrid AWS cloud architecture (pipeline, VPC, site-to-site VPN) |
 | `homelab-network.svg` | Diagram 2: homelab network and overlay |
 | `cloudguard.svg` | Diagram 3: CloudGuard design (scan, detection rules, agent, human approval); mostly planned |
@@ -99,7 +99,7 @@ The self-drawing animation works on any SVG inside a `.diagram-trace` figure, bu
 - Arrowheads are `<marker>`s inside `<defs>`, used through `marker-end`. They appear once their line has finished drawing.
 - The full-size background is a `<rect>` with no `x` attribute, so it stays visible from the start.
 
-All three diagrams use the site's graphite palette (`#0B0D0E` background, `#EDEFEF` / `#9BA3A7` text) so they sit inside the page instead of glowing white. Keep new elements on that palette. Dashed means planned or in progress; when something is built, make its lines and boxes solid.
+All three diagrams use a graphite palette (`#0B0D0E` background, `#EDEFEF` / `#9BA3A7` text) and sit in matching dark frames (`--inset`) on the slate-navy page. Keep new elements on that palette. Dashed means planned or in progress; when something is built, make its lines and boxes solid.
 
 If you replace a diagram, update the `width`/`height` on its `<img>` in `projects.html` to match the SVG's size so the page doesn't jump while it loads. Update its `alt` text too, since it describes what the diagram shows.
 

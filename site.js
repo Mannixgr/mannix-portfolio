@@ -20,6 +20,11 @@ if (location.hostname.endsWith('github.io')) {
   });
 })();
 
+// Wording that changes on a set date: from data-from on, the element reads data-then
+document.querySelectorAll('[data-from]').forEach(function (el) {
+  if (Date.now() >= Date.parse(el.getAttribute('data-from'))) el.textContent = el.getAttribute('data-then');
+});
+
 // Copy buttons: put the email on the clipboard and confirm for two seconds
 document.querySelectorAll('.copy-btn').forEach(function (btn) {
   btn.addEventListener('click', function () {

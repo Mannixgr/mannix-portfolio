@@ -89,7 +89,7 @@
     if (col._end == null) {
       var dash = $('.uwd-dash'), coach = $('.uwd-coach'); dash.hidden = false; coach.hidden = true;
       // measure the scroll that brings the card fully into view, and the arrow there
-      var box = $('.uwd-scroll').getBoundingClientRect(), r = cta.getBoundingClientRect(), k = stage.getBoundingClientRect().width / 1200 * 0.8333333;
+      var box = $('.uwd-scroll').getBoundingClientRect(), r = cta.getBoundingClientRect(), k = $('.uwd-scroll').getBoundingClientRect().width / $('.uwd-scroll').offsetWidth;
       col._end = Math.max(0, (r.bottom - box.bottom) / k + 24);
       col.style.transform = 'translateY(' + -col._end + 'px)';
       col._aim = aim(stage, $('.uwd-cta em'));

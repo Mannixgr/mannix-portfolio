@@ -137,6 +137,37 @@
 
 .uwd [hidden] { display: none !important; }
 
+/* Phones: the app's one-column layout at 360 x 600, filling a taller stage, so the text stays readable.
+   shortcut: the scroll distance is measured once per step, so rotating mid-step is off until the next step */
+@media (max-width: 640px) {
+  .uwd .hd-view { aspect-ratio: 360 / 600; }
+  .uwd .hd-stage { height: 2000px; }
+  .uwd .hd-cursor svg { transform: scale(3); }
+  .uwd .hd-cursor.press svg { transform: scale(2.6); }
+  .uwd-app { width: 360px; height: 600px; transform: scale(3.3333333); }
+  .uwd-side { display: none; }
+  .uwd-top { padding: 20px 16px 12px; }
+  .uwd-h1 { font-size: 28px; margin-bottom: 4px; }
+  .uwd-sub { font-size: 14px; }
+  .uwd-date, .uwd-online { white-space: nowrap; flex: none; }
+  .uwd-scroll { padding: 4px 16px 16px; }
+  .uwd-col { gap: 12px; }
+  .uwd-banner { padding: 20px; flex-direction: column; gap: 16px; }
+  .uwd-banner .label { font-size: 24px; }
+  .uwd-big { font-size: 44px; }
+  .uwd-stats { padding: 16px 0 0; border-left: 0; border-top: 1px solid var(--raised); gap: 12px 20px; }
+  .uwd-stats .k { font-size: 12px; margin-bottom: 4px; }
+  .uwd-stats .v { font-size: 16px; }
+  .uwd-stats .v small { font-size: 13px; }
+  .uwd-grid { grid-template-columns: 1fr; gap: 12px; }
+  .uwd-cta { padding: 20px; }
+  .uwd-try { flex-wrap: wrap; gap: 8px; padding: 8px 16px 12px; }
+  .uwd-try > span { display: none; }
+  .uwd-try b { height: 32px; padding: 0 12px; font-size: 13px; }
+  .uwd-msgs { padding: 16px; gap: 12px; }
+  .uwd-in { padding: 12px 16px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .uwd *, .uwd *::before, .uwd *::after { animation: none !important; transition: none !important; }
 }

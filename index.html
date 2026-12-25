@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Mannix Graham | Cloud &amp; DevOps</title>
-  <meta name="description" content="Mannix Graham, Computer Science (Honours) at Wilfrid Laurier University. Terraform, AWS, GitHub Actions, Docker and test automation. Incoming DevOps intern at Intact, Jan-Apr 2027." />
-  <meta name="theme-color" content="#0B0D0E" />
+  <meta name="description" content="Mannix Graham, Computer Science (Honours) at Wilfrid Laurier University. Terraform, AWS, GitHub Actions, Docker and test automation. DevOps intern at Intact, Jan-Apr 2027." />
+  <meta name="theme-color" content="#0F1520" />
   <link rel="canonical" href="https://portfolio-site.tail8c489d.ts.net/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://portfolio-site.tail8c489d.ts.net/" />
@@ -15,7 +15,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0D0E'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='30' font-weight='700' text-anchor='middle' fill='%237AA7F5'%3EMG%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F1520'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='30' font-weight='700' text-anchor='middle' fill='%237AA7F5'%3EMG%3C/text%3E%3C/svg%3E" />
   <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="headshot.jpg" as="image" />
   <script>
@@ -88,20 +88,42 @@
         <p class="hero-hi">Hi, I'm Mannix</p>
         <h1 id="hero-title">Infrastructure that rebuilds from code</h1>
         <p class="hero-tagline">CS student at Laurier building AWS environments in Terraform, deployed by GitHub Actions without <span class="nowrap">long-lived</span> keys.</p>
-        <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Joining <strong>Intact</strong> as a DevOps intern · Jan-Apr 2027</p>
+        <p class="hero-status"><span class="status-dot" aria-hidden="true"></span><span data-from="2027-01-04T00:00-05:00" data-then="Working at">Joining</span> <strong>Intact</strong> as a DevOps intern · Jan-Apr 2027</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="Mannix-Graham-Resume.pdf" target="_blank" rel="noopener noreferrer">Resume <span class="ext" aria-hidden="true">↗</span></a>
-          <a class="btn" href="https://github.com/Mannixgr" target="_blank" rel="noopener noreferrer">GitHub <span class="ext" aria-hidden="true">↗</span></a>
+          <a class="btn btn-primary" href="projects.html">See projects</a>
+          <a class="btn" href="Mannix-Graham-Resume.pdf" target="_blank" rel="noopener noreferrer">Resume <span class="ext" aria-hidden="true">↗</span></a>
+          <a class="project-link" href="https://github.com/Mannixgr" target="_blank" rel="noopener noreferrer">GitHub <span class="ext" aria-hidden="true">↗</span></a>
         </div>
         </div>
         <img class="headshot" src="headshot.jpg" width="480" height="600" alt="Mannix Graham" />
       </div>
       <div class="container">
         <ul class="proof" aria-label="Highlights">
-          <li><span class="proof-num">3.5h → 7m</span><span class="proof-text">Full regression time after I built <a href="experience.html">AGCO's first Playwright suite</a></span></li>
-          <li><span class="proof-num">4 of 6</span><span class="proof-text">QA teammates now writing their own automated tests</span></li>
-          <li><span class="proof-num">2 tunnels</span><span class="proof-text">IPsec, from an AWS VPC to a strongSwan VM in my homelab, both up</span></li>
+          <li><span class="proof-num">3.5h → 7m</span><span class="proof-text">Full regression time after I built <a href="experience.html#agco">AGCO's first Playwright suite</a></span></li>
+          <li><span class="proof-num">4 of 6</span><span class="proof-text">QA teammates now <a href="experience.html#agco">writing their own automated tests</a></span></li>
+          <li><span class="proof-num">2 tunnels</span><span class="proof-text">IPsec, from an AWS VPC to <a href="projects.html#proj-aws">a strongSwan VM in my homelab</a>, both up</span></li>
         </ul>
+      </div>
+    </section>
+
+    <!-- Featured project: the short version; projects.html has the full write-up -->
+    <section id="work" aria-labelledby="work-title">
+      <div class="container">
+        <h2 id="work-title" class="section-label">Featured project</h2>
+        <article class="project split">
+          <h3>Enterprise Hybrid AWS Environment</h3>
+          <p class="outcome">Rebuilt from code, with zero long-lived keys</p>
+          <p>A multi-AZ AWS network in Terraform, joined to my homelab by a site-to-site VPN. Every pull request gets a plan, and applies wait for a human approval.</p>
+          <ul class="tech" aria-label="Tech stack"><li>Terraform</li><li>AWS</li><li>GitHub Actions (OIDC)</li><li>strongSwan</li></ul>
+          <a class="project-link" href="projects.html#proj-aws">Read the full write-up →</a>
+          <figure class="diagram">
+            <a href="hybridhomelab.svg" target="_blank" rel="noopener">
+              <img src="hybridhomelab.svg" alt="Architecture diagram: GitHub Actions runs Terraform, which builds an AWS VPC across two availability zones; two IPsec tunnels connect it to a strongSwan VM in the homelab." width="1500" height="900" loading="lazy" />
+            </a>
+            <figcaption>Architecture · click to enlarge</figcaption>
+          </figure>
+        </article>
+        <a class="more-link" href="projects.html">See all five projects →</a>
       </div>
     </section>
 
@@ -116,7 +138,6 @@
           <li class="now"><span class="stop" aria-hidden="true"></span><div class="stop-text"><span class="entry-date">Jan-Apr 2027</span><h3>Intact Insurance</h3><p>DevOps intern</p></div></li>
           <li class="next"><span class="stop" aria-hidden="true"></span><div class="stop-text"><span class="entry-date">After that</span><h3>Where to next?</h3><p><a href="#contact">Let's talk</a></p></div></li>
         </ol>
-        <a class="more-link" href="projects.html">See my projects →</a>
       </div>
     </section>
 
